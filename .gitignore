@@ -230,3 +230,10 @@ migrate_working_dir/
 *.tmp
 *.temp
 *.orig
+
+# -----------------------------------------------
+# Preserved upstream original (reference only)
+# -----------------------------------------------
+# Untouched clone of the upstream project, kept for pulling updates/fixes
+# until the hard fork is complete.
+/oxicloud-desktop/
