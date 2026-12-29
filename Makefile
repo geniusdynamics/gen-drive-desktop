@@ -1,4 +1,4 @@
-# OxiCloud Desktop Client
+# Gen Drive Desktop Client
 
 .PHONY: get gen clean run-web run-macos run-linux run-windows run-ios run-android
 

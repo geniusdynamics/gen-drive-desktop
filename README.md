@@ -1,6 +1,6 @@
-<h1 align="center">OxiCloud Desktop Client</h1>
+<h1 align="center">Gen Drive Desktop</h1>
 
-<h3 align="center">Native desktop-first client for OxiCloud - fast files, adaptive UI, and offline-aware local caching.</h3>
+<h3 align="center">Native desktop-first client for Gen Drive - fast files, adaptive UI, and offline-aware local caching.</h3>
 
 <div align="center">
 
@@ -8,14 +8,14 @@
 [![Dart](https://img.shields.io/badge/Dart-3.11+-0175C2?style=for-the-badge&logo=dart)](https://dart.dev/)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Linux%20%7C%20Windows%20%7C%20iOS%20%7C%20Android-0F172A?style=for-the-badge)](#platform-support)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-111827?style=for-the-badge)](#architecture)
-[![Server](https://img.shields.io/badge/Backend-OxiCloud%20Server-EA580C?style=for-the-badge)](https://github.com/DioCrafts/OxiCloud)
+[![Server](https://img.shields.io/badge/Backend-Gen%20Drive%20Server-EA580C?style=for-the-badge)](https://github.com/geniusdynamics/gen-drive)
 
-[**OxiCloud Server**](https://github.com/DioCrafts/OxiCloud)  
-[**Server Documentation**](https://diocrafts.github.io/OxiCloud/)
+[**Gen Drive Server**](https://github.com/geniusdynamics/gen-drive)  
+[**Server Documentation**](https://geniusdynamics.github.io/gen-drive/)
 
 </div>
 
-OxiCloud Desktop Client is the native Flutter application for OxiCloud, the self-hosted cloud platform written in Rust. It is built for desktop workflows first: drag-and-drop uploads, real file pickers, local downloads, secure token storage, and a desktop shell that feels like an application instead of a browser tab.
+Gen Drive Desktop is the native Flutter application for Gen Drive, the self-hosted cloud platform written in Rust. It is built for desktop workflows first: drag-and-drop uploads, real file pickers, local downloads, secure token storage, and a desktop shell that feels like an application instead of a browser tab.
 
 The same codebase also targets iOS and Android, but this repository focuses on the native desktop experience for macOS, Linux, and Windows.
 
@@ -92,9 +92,9 @@ The same codebase also targets iOS and Android, but this repository focuses on t
 
 ## Quick start
 
-### Run against an existing OxiCloud server
+### Run against an existing Gen Drive server
 
-1. Start an OxiCloud server. With the default server setup, it listens on `http://localhost:8086`.
+1. Start a Gen Drive server. With the default server setup, it listens on `http://localhost:8086`.
 2. Launch the client on your desktop platform.
 3. Enter your server URL on first start.
 4. Sign in, or finish initial admin setup if the server is fresh.
@@ -108,7 +108,7 @@ Requirements:
 - Flutter 3.41.0+
 - Dart 3.11.4+
 - Platform toolchains for the targets you want to build
-- A running OxiCloud server for real end-to-end usage
+- A running Gen Drive server for real end-to-end usage
 
 ```bash
 flutter pub get
@@ -231,19 +231,19 @@ make clean     # flutter clean + pub get
 ## Notes and limitations
 
 - This repository targets native desktop and mobile apps. Web is not part of the supported matrix.
-- The client requires a running OxiCloud server; it is not a standalone storage product.
+- The client requires a running Gen Drive server; it is not a standalone storage product.
 - CI builds iOS artifacts without code signing.
 - The server URL is configured in-app and stored securely, not through a runtime environment file.
 
 ## Documentation
 
-Protocol, deployment, and server-side documentation live in the main OxiCloud project:
+Protocol, deployment, and server-side documentation live in the main Gen Drive project:
 
-- [OxiCloud documentation portal](https://diocrafts.github.io/OxiCloud/)
-- [Server repository](https://github.com/DioCrafts/OxiCloud)
-- [OIDC / SSO setup](https://diocrafts.github.io/OxiCloud/config/oidc)
-- [Deployment guide](https://diocrafts.github.io/OxiCloud/guide/installation)
+- [Gen Drive documentation portal](https://geniusdynamics.github.io/gen-drive/)
+- [Server repository](https://github.com/geniusdynamics/gen-drive)
+- [OIDC / SSO setup](https://geniusdynamics.github.io/gen-drive/config/oidc)
+- [Deployment guide](https://geniusdynamics.github.io/gen-drive/guide/installation)
 
 ## License
 
-This client is part of the OxiCloud project. For licensing details, see the main server repository: [OxiCloud LICENSE](https://github.com/DioCrafts/OxiCloud/blob/main/LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details, including preserved upstream copyright notices.

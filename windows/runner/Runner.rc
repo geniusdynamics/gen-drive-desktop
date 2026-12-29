@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.diocrafts" "\0"
-            VALUE "FileDescription", "oxicloud" "\0"
+            VALUE "CompanyName", "Genius Dynamics" "\0"
+            VALUE "FileDescription", "Gen Drive Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "oxicloud" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.diocrafts. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Genius Dynamics. All rights reserved." "\0"
             VALUE "OriginalFilename", "oxicloud.exe" "\0"
-            VALUE "ProductName", "oxicloud" "\0"
+            VALUE "ProductName", "Gen Drive Desktop" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

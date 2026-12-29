@@ -67,12 +67,12 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -r OxiCloud-ios-${{ github.ref_name }}.zip Payload
+          zip -r GenDrive-ios-${{ github.ref_name }}.zip Payload
 
       - uses: actions/upload-artifact@v7
         with:
           name: release-ios
-          path: OxiCloud-ios-${{ github.ref_name }}.zip
+          path: GenDrive-ios-${{ github.ref_name }}.zip
 
   # ───────────────────────── macOS ───────────────────────────
   release-macos:
@@ -93,12 +93,12 @@ jobs:
       - name: Package
         run: |
           cd build/macos/Build/Products/Release
-          zip -r "$GITHUB_WORKSPACE/OxiCloud-macos-${{ github.ref_name }}.zip" oxicloud.app
+          zip -r "$GITHUB_WORKSPACE/GenDrive-macos-${{ github.ref_name }}.zip" oxicloud.app
 
       - uses: actions/upload-artifact@v7
         with:
           name: release-macos
-          path: OxiCloud-macos-${{ github.ref_name }}.zip
+          path: GenDrive-macos-${{ github.ref_name }}.zip
 
   # ───────────────────────── Linux ───────────────────────────
   release-linux:
@@ -127,12 +127,12 @@ jobs:
       - name: Package
         run: |
           cd build/linux/x64/release/bundle
-          tar czf "$GITHUB_WORKSPACE/OxiCloud-linux-x64-${{ github.ref_name }}.tar.gz" .
+          tar czf "$GITHUB_WORKSPACE/GenDrive-linux-x64-${{ github.ref_name }}.tar.gz" .
 
       - uses: actions/upload-artifact@v7
         with:
           name: release-linux
-          path: OxiCloud-linux-x64-${{ github.ref_name }}.tar.gz
+          path: GenDrive-linux-x64-${{ github.ref_name }}.tar.gz
 
   # ───────────────────────── Windows ─────────────────────────
   release-windows:
@@ -155,12 +155,12 @@ jobs:
         run: |
           Compress-Archive `
             -Path "build\windows\x64\runner\Release\*" `
-            -DestinationPath "OxiCloud-windows-x64-${{ github.ref_name }}.zip"
+            -DestinationPath "GenDrive-windows-x64-${{ github.ref_name }}.zip"
 
       - uses: actions/upload-artifact@v7
         with:
           name: release-windows
-          path: OxiCloud-windows-x64-${{ github.ref_name }}.zip
+          path: GenDrive-windows-x64-${{ github.ref_name }}.zip
 
   # ───────────────────── GitHub Release ──────────────────────
   publish:
