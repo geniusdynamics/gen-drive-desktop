@@ -1,0 +1,2643 @@
+{
+  "version": 2,
+  "project": "Gen Drive Desktop",
+  "generated_from": "Desktop PRD and audit · 2026-12-29",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "Validate public Genius ID configuration",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#configuration",
+      "acceptance": "Six valid keys pass; disabled, private, unresolved, conflicting or secret inputs block startup."
+    },
+    {
+      "id": "FR-02",
+      "title": "Verify deployment before sign-in",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#configuration",
+      "acceptance": "Untrusted hosts, missing OIDC and uninitialized Drive leave no persisted origin or password path."
+    },
+    {
+      "id": "FR-03",
+      "title": "Complete native browser authorization",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#browser-authorization",
+      "acceptance": "Correct S256 callback succeeds once; replay, timeout, wrong state, nonce and callback fail."
+    },
+    {
+      "id": "FR-04",
+      "title": "Validate the active identity",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#active-organization",
+      "acceptance": "Wrong audience, issuer, subject, project role, organization type or membership blocks both API and local access."
+    },
+    {
+      "id": "FR-05",
+      "title": "Select an authorized organization",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#active-organization",
+      "acceptance": "Zero, one and two memberships behave distinctly; selecting B triggers fresh authorization and rejects an A result."
+    },
+    {
+      "id": "FR-06",
+      "title": "Rotate and revoke scoped credentials",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/01-identity.md#renewal",
+      "acceptance": "Ten concurrent 401s cause one refresh; a late callback cannot restore a logged-out session."
+    },
+    {
+      "id": "FR-07",
+      "title": "Retire active work before switching",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "acceptance": "Delayed A1 success and failure have no effect after B or A2 activation."
+    },
+    {
+      "id": "FR-08",
+      "title": "Gate routes and privileged actions",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "acceptance": "Direct deep links, Back and admin actions deny missing, stale or wrong grants."
+    },
+    {
+      "id": "FR-09",
+      "title": "Separate secure records",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "acceptance": "Same subject in two orgs has disjoint credentials; failed rotation leaves no mixed record."
+    },
+    {
+      "id": "FR-10",
+      "title": "Partition Drift databases and files",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "acceptance": "Equal resource IDs in A and B never share rows, previews, WAL, temporary files or cursors."
+    },
+    {
+      "id": "FR-11",
+      "title": "Upgrade unscoped profiles safely",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#upgrade-and-recovery",
+      "acceptance": "Interrupted v1/v2 upgrade preserves unknown work in quarantine and never replays it automatically."
+    },
+    {
+      "id": "FR-12",
+      "title": "Bound offline access",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#cache-rules",
+      "acceptance": "Denied, malformed and expired reads cannot serve stale data; approved offline reads show age."
+    },
+    {
+      "id": "FR-13",
+      "title": "Map typed account and resource DTOs",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "acceptance": "Nested identity with nullable username, quota, ETag, hash and drive root survive fixture round trips."
+    },
+    {
+      "id": "FR-14",
+      "title": "Traverse scoped resource pages",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "acceptance": "Two-page folder, search, favorites, recent, photos and trash fixtures display once in order; loops stop."
+    },
+    {
+      "id": "FR-15",
+      "title": "Reconcile scoped change checkpoints",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/02-session.md#cache-rules",
+      "acceptance": "A crash commits page and cursor together; expired cursor rebuilds without deleting valid snapshots."
+    },
+    {
+      "id": "FR-16",
+      "title": "Perform authorized file operations",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "acceptance": "Create, move, rename, replace, preview and delete work on allowed targets; stale writes preserve original bytes."
+    },
+    {
+      "id": "FR-17",
+      "title": "Isolate shares and visitors",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "acceptance": "ShareDto without permissions decodes safely; visitor sees no member bearer; revoked link denies access."
+    },
+    {
+      "id": "FR-18",
+      "title": "Negotiate optional features",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#negotiation-and-errors",
+      "acceptance": "Missing capability hides versions, WOPI and unsupported actions; wrong editor origin or revision blocks launch."
+    },
+    {
+      "id": "FR-19",
+      "title": "Persist user intents atomically",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/04-transfers.md#intent-journal",
+      "acceptance": "Nonempty JSON survives restart; offline delete records an intent or remains disabled."
+    },
+    {
+      "id": "FR-20",
+      "title": "Recover retry and conflict state",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/04-transfers.md#intent-journal",
+      "acceptance": "Recover abandoned leases; five failed attempts yield one terminal conflict, never a silent retry loop."
+    },
+    {
+      "id": "FR-21",
+      "title": "Resume uploads under their owner",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/04-transfers.md#upload",
+      "acceptance": "A 65 MiB fixture resumes from confirmed chunks under A only; lost completion never duplicates a file."
+    },
+    {
+      "id": "FR-22",
+      "title": "Resume downloads safely",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/04-transfers.md#download-and-conflicts",
+      "acceptance": "Wrong range, digest or ETag leaves the existing destination intact; valid completion matches bytes."
+    },
+    {
+      "id": "FR-23",
+      "title": "Present the switcher in both shells",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/05-experience.md#switcher",
+      "acceptance": "Keyboard and touch select B, cancel before retirement or return locked on failure; old selections disappear."
+    },
+    {
+      "id": "FR-24",
+      "title": "Show pending, failure and recovery states",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/05-experience.md#feedback",
+      "acceptance": "Queued, committed, paused, conflicted and quota-denied work have distinct, actionable states."
+    },
+    {
+      "id": "NFR-01",
+      "title": "Prevent cross-tenant effects",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "acceptance": "Zero foreign rows, requests, local writes, previews or notifications in 100 delayed switches per platform."
+    },
+    {
+      "id": "NFR-02",
+      "title": "Enforce the storage and license boundary",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/03-drive.md#authority",
+      "acceptance": "Bundle, dependency and egress review finds zero AGPL material, backend credentials or direct storage requests."
+    },
+    {
+      "id": "NFR-03",
+      "title": "Protect diagnostics",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/05-experience.md#feedback",
+      "acceptance": "Sentinel tokens, paths and names absent from debug, release and notification captures."
+    },
+    {
+      "id": "NFR-04",
+      "title": "Meet native accessibility targets",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/05-experience.md#accessibility",
+      "acceptance": "200% scale, RTL, touch, keyboard and screen reader checks pass on both layouts."
+    },
+    {
+      "id": "NFR-05",
+      "title": "Preserve diagnostic and contract ratchets",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "acceptance": "No raised baseline; strict analysis, suite, format and both probes exit zero at phase exit."
+    },
+    {
+      "id": "NFR-06",
+      "title": "Qualify five native platforms",
+      "priority": "Must",
+      "phase": "P1",
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "acceptance": "Five clean and upgrade runs, Windows STL1011 resolved with compiler evidence, signed-device callbacks verified."
+    }
+  ],
+  "findings": [
+    {
+      "id": "GD-01",
+      "severity": "P0",
+      "title": "The connection screen accepts an unverified origin"
+    },
+    {
+      "id": "GD-02",
+      "severity": "P0",
+      "title": "The browser flow cannot establish an organization"
+    },
+    {
+      "id": "GD-03",
+      "severity": "P0",
+      "title": "A stored token can unlock protected navigation"
+    },
+    {
+      "id": "GD-04",
+      "severity": "P0",
+      "title": "Session secrets outlive their context"
+    },
+    {
+      "id": "GD-05",
+      "severity": "P0",
+      "title": "Drift and local media have shared paths"
+    },
+    {
+      "id": "GD-06",
+      "severity": "P0",
+      "title": "Old requests can publish into the new session"
+    },
+    {
+      "id": "GD-07",
+      "severity": "P0",
+      "title": "Unauthorized reads and offline deletes can look successful"
+    },
+    {
+      "id": "GD-08",
+      "severity": "P0",
+      "title": "Queue serialization and retry state lose work"
+    },
+    {
+      "id": "GD-09",
+      "severity": "P0",
+      "title": "Queued transfers have no executable recovery path"
+    },
+    {
+      "id": "GD-10",
+      "severity": "P0",
+      "title": "Visible state and diagnostics leak context"
+    },
+    {
+      "id": "GD-11",
+      "severity": "P1",
+      "title": "User and file DTOs drop authority or revision data"
+    },
+    {
+      "id": "GD-12",
+      "severity": "P1",
+      "title": "Resource feeds and projections diverge"
+    },
+    {
+      "id": "GD-13",
+      "severity": "P1",
+      "title": "Upload creation breaks before resume"
+    },
+    {
+      "id": "GD-14",
+      "severity": "P1",
+      "title": "Sharing assumes unsupported permissions and download behavior"
+    },
+    {
+      "id": "GD-15",
+      "severity": "P1",
+      "title": "Two passing tests do not exercise the member journey"
+    },
+    {
+      "id": "GD-16",
+      "severity": "P1",
+      "title": "The Windows build has an inherited toolchain failure"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P1",
+      "name": "Genius ID · Zitadel organization switcher",
+      "depends_on": [],
+      "start_after": null,
+      "external_dependencies": [
+        "Gen Workspace architecture §§1–7",
+        "Gen Drive P1 isolation and P2 consumer contracts (ecosystem phase 5)"
+      ],
+      "lanes": {
+        "A": "Genius ID and session authority",
+        "D": "Drift and local persistence",
+        "C": "Drive contracts",
+        "T": "Transfer and queue lifecycle",
+        "U": "Adaptive interface",
+        "Q": "Quality and platform evidence",
+        "Z": "Serial integration"
+      },
+      "waves": {
+        "P1-W1": "Decisions and first fixtures",
+        "P1-W2": "Public inputs and typed boundaries",
+        "P1-W3": "Proof, isolation and adapters",
+        "P1-W4": "Lifecycle, persistence and reconciliation",
+        "P1-W5": "Session integration and transport",
+        "P1-W6": "User journeys and capability gates",
+        "P1-W7": "Recovery, accessibility and debt removal",
+        "P1-W8": "Diagnostics, live contracts and shared acceptance fixtures",
+        "P1-W9": "Cross-platform acceptance",
+        "P1-W10": "Evidence and pilot decision"
+      },
+      "exit_criteria": [
+        "Identity owner confirms both-token claims, public callbacks, membership and revocation against one shared Zitadel instance.",
+        "GP-1–4 pass on each target, including 100 A → B → A cycles with zero foreign effects and locked recovery of ambiguous v1/v2 profiles.",
+        "GP-5–6: interrupted 65 MiB uploads and downloads reconcile identical bytes, zero duplicate commits and zero lost intents.",
+        "GP-7: Drive owners accept versioned fixtures, scoped denials and visitor isolation; all route discrepancies have a reviewed resolution.",
+        "GP-8: all five OS reports include upgrade, accessibility, credential storage and native callbacks, with Windows STL1011 resolved.",
+        "node scripts/prd/gate.mjs phase --full passes; prd.mjs check reports zero errors or warnings; every Must has verified evidence.",
+        "MIT provenance, packaged public inputs, egress and rollback drill pass independent review; no AGPL artifacts, private origins or direct storage access."
+      ],
+      "exit_results": [],
+      "completed_at": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "P1-A01",
+      "phase": "P1",
+      "wave": "P1-W1",
+      "lane": "A",
+      "title": "Record DR-01 with Genius ID and Drive owners",
+      "size": "M",
+      "depends_on": [],
+      "files": [
+        "docs/prd/workflow-log/decisions/DR-01-registration.md",
+        "test/fixtures/registration.json"
+      ],
+      "acceptance": [
+        "Record approved origins, callbacks for all five platforms, audiences, membership source and capability revision.",
+        "Attach redacted proof of normalized ID and access claims and the agreed Drive API revision; leave blocked if unavailable."
+      ],
+      "test": "Reject an unregistered callback and an unconfirmed membership response.",
+      "reqs": [
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-18"
+      ],
+      "findings": [
+        "GD-01",
+        "GD-02",
+        "GD-03"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#browser-authorization",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D01",
+      "phase": "P1",
+      "wave": "P1-W1",
+      "lane": "D",
+      "title": "Record DR-02 for legacy data and offline access",
+      "size": "S",
+      "depends_on": [],
+      "files": [
+        "docs/prd/workflow-log/decisions/DR-02-recovery.md",
+        "test/fixtures/retention.json"
+      ],
+      "acceptance": [
+        "Obtain data-owner limits for retention, offline lease, local protection and revocation.",
+        "Ambiguous ownership always yields restricted quarantine and no replay."
+      ],
+      "test": "Walk an unknown legacy owner through the proposed recovery table.",
+      "reqs": [
+        "FR-11",
+        "FR-12"
+      ],
+      "findings": [
+        "GD-05",
+        "GD-07"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#upgrade-and-recovery",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q01",
+      "phase": "P1",
+      "wave": "P1-W1",
+      "lane": "Q",
+      "title": "Record DR-03 with a reproducible Windows failure",
+      "size": "S",
+      "depends_on": [],
+      "files": [
+        "docs/prd/workflow-log/decisions/DR-03-native.md",
+        "docs/prd/verification/windows-base.md"
+      ],
+      "acceptance": [
+        "Record runner, SDK, compiler and exact result including any discrepancy with STL1011.",
+        "Obtain approval for the supported OS matrix and test a plugin upgrade versus supported compiler selection."
+      ],
+      "test": "Build unchanged Windows x64 with locked plugin 3.0.0 and MSVC 14.52.",
+      "reqs": [
+        "NFR-06"
+      ],
+      "findings": [
+        "GD-16"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C01",
+      "phase": "P1",
+      "wave": "P1-W1",
+      "lane": "C",
+      "title": "Classify the 24 route discrepancies against Rust and OpenAPI",
+      "size": "M",
+      "depends_on": [],
+      "files": [
+        "test/fixtures/drive/routes.json",
+        "docs/prd/verification/routes.md"
+      ],
+      "acceptance": [
+        "Every candidate has caller, method, registration evidence, replacement or disposition.",
+        "Record that /api/version exists in routes.rs and that URI matching alone cannot prove support."
+      ],
+      "test": "Compare version registration and a nonexistent folder listing route.",
+      "reqs": [
+        "FR-13",
+        "FR-14",
+        "FR-18",
+        "NFR-05"
+      ],
+      "findings": [
+        "GD-01",
+        "GD-12",
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q02",
+      "phase": "P1",
+      "wave": "P1-W1",
+      "lane": "Q",
+      "title": "Replace placeholder assertions with observed route behavior",
+      "size": "M",
+      "depends_on": [],
+      "files": [
+        "test/smoke_compilation_test.dart",
+        "test/widget_test.dart"
+      ],
+      "acceptance": [
+        "Exercise the actual shell with provider overrides and all current route matches.",
+        "Retain valid endpoint expectations and move obsolete constants to documented compatibility tests."
+      ],
+      "test": "Make an invalid route and a missing connect screen fail a widget test.",
+      "reqs": [
+        "NFR-05",
+        "FR-08"
+      ],
+      "findings": [
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A02",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "A",
+      "title": "Parse the six public settings and reject unsafe inputs",
+      "size": "M",
+      "depends_on": [
+        "P1-A01"
+      ],
+      "files": [
+        "lib/core/config/app_config.dart",
+        "lib/core/config/genius_id.dart",
+        ".env.example"
+      ],
+      "acceptance": [
+        "Accept only the six public values with exact issuer and claim keys.",
+        "Reject disabled, unresolved and conflicting configurations before persisting a server URL."
+      ],
+      "test": "Try an HTTP bridge origin and a public secret fixture.",
+      "reqs": [
+        "FR-01",
+        "FR-02"
+      ],
+      "findings": [
+        "GD-01"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#configuration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A03",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "A",
+      "title": "Model verified scope and expiring grants in the domain",
+      "size": "M",
+      "depends_on": [
+        "P1-A01"
+      ],
+      "files": [
+        "lib/domain/entities/session_scope.dart",
+        "lib/domain/entities/user_entity.dart",
+        "lib/domain/entities/auth_tokens_entity.dart",
+        "lib/domain/repositories/session_repository.dart"
+      ],
+      "acceptance": [
+        "Scope equality includes issuer, subject, string organization and Drive origin.",
+        "Separate project grants from native roles and preserve leading zeros."
+      ],
+      "test": "Construct equal subject and resource IDs under A and B.",
+      "reqs": [
+        "FR-04",
+        "FR-05",
+        "FR-08"
+      ],
+      "findings": [
+        "GD-03",
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#active-organization",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D02",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "D",
+      "title": "Inventory unscoped profiles before opening SQLite",
+      "size": "M",
+      "depends_on": [
+        "P1-D01"
+      ],
+      "files": [
+        "lib/core/database/legacy_inventory.dart",
+        "test/fixtures/legacy/**"
+      ],
+      "acceptance": [
+        "Discovery preserves originals and identifies all sidecars without fetching data from a protected tree.",
+        "Foreign or ambiguous ownership never auto-attaches to the next login."
+      ],
+      "test": "Seed a v1 file, v2 WAL pair, incomplete upload and unknown owner.",
+      "reqs": [
+        "FR-11"
+      ],
+      "findings": [
+        "GD-05"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#upgrade-and-recovery",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C02",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "C",
+      "title": "Decode Drive config and authenticated capability revisions",
+      "size": "M",
+      "depends_on": [
+        "P1-A01",
+        "P1-C01"
+      ],
+      "files": [
+        "lib/data/datasources/remote/config_remote_datasource.dart",
+        "lib/data/dtos/config/**",
+        "lib/core/network/api_endpoints.dart"
+      ],
+      "acceptance": [
+        "GET /api/config validates initialization and supported OIDC before sign-in.",
+        "Represent unavailable or changed capability versions explicitly; add the reviewed endpoint constants."
+      ],
+      "test": "Decode a config with auth.oidc disabled and a stale capability revision.",
+      "reqs": [
+        "FR-02",
+        "FR-18"
+      ],
+      "findings": [
+        "GD-01",
+        "GD-02"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#configuration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C03",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "C",
+      "title": "Regenerate nested self and authentication DTOs",
+      "size": "M",
+      "depends_on": [
+        "P1-A01",
+        "P1-C01"
+      ],
+      "files": [
+        "lib/data/dtos/auth/**",
+        "lib/data/mappers/auth_mapper.dart",
+        "lib/data/datasources/remote/auth_remote_datasource.dart",
+        "scripts/prd/runtime_probe.dart"
+      ],
+      "acceptance": [
+        "R03 passes and full.user.id and quota come from the nested record.",
+        "Preserve expires_in and token type; refuse invented identity defaults."
+      ],
+      "test": "Run R03 with username absent and native role user.",
+      "reqs": [
+        "FR-13",
+        "FR-04"
+      ],
+      "findings": [
+        "GD-11"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q03",
+      "phase": "P1",
+      "wave": "P1-W2",
+      "lane": "Q",
+      "title": "Resolve Windows notification build compatibility",
+      "size": "M",
+      "depends_on": [
+        "P1-Q01"
+      ],
+      "files": [
+        "pubspec.yaml",
+        "pubspec.lock",
+        ".github/workflows/build.yml",
+        ".github/workflows/release.yml",
+        "windows/CMakeLists.txt"
+      ],
+      "acceptance": [
+        "Release-mode Windows x64 build passes on the supported runner without suppressing STL diagnostics.",
+        "Notification registration and delivery smoke pass with recorded version and compiler."
+      ],
+      "test": "Reproduce DR-03 on the old lock before testing the approved combination.",
+      "reqs": [
+        "NFR-06"
+      ],
+      "findings": [
+        "GD-16"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": true,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A04",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "A",
+      "title": "Implement one-use system browser PKCE transactions",
+      "size": "L",
+      "depends_on": [
+        "P1-A02",
+        "P1-A03",
+        "P1-Q03"
+      ],
+      "files": [
+        "lib/core/auth/browser_flow.dart",
+        "lib/core/auth/callback.dart",
+        "lib/data/datasources/remote/oidc_remote_datasource.dart",
+        "pubspec.yaml",
+        "pubspec.lock"
+      ],
+      "acceptance": [
+        "Use approved public OIDC implementation, S256, exact callback, nonce and state.",
+        "Cold launch without pending proof fails locked; only one successful exchange per attempt."
+      ],
+      "test": "Replay an expired callback and substitute a redirect origin.",
+      "reqs": [
+        "FR-03"
+      ],
+      "findings": [
+        "GD-02"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#browser-authorization",
+      "deps_install": true,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A05",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "A",
+      "title": "Verify both tokens and active membership",
+      "size": "L",
+      "depends_on": [
+        "P1-A03",
+        "P1-C02",
+        "P1-C03"
+      ],
+      "files": [
+        "lib/core/auth/claim_validator.dart",
+        "lib/data/repositories/session_repository_impl.dart",
+        "lib/data/datasources/remote/membership_remote_datasource.dart"
+      ],
+      "acceptance": [
+        "Reject wrong issuer, audience, signature, nonce, expiry, subject, org, domain or role projection.",
+        "Require live provisioning and active membership; test rotated signing key and rejected second mismatch."
+      ],
+      "test": "Send ID-only org_id, conflicting project roles and a resource owner from A when B was requested.",
+      "reqs": [
+        "FR-04",
+        "FR-05"
+      ],
+      "findings": [
+        "GD-02",
+        "GD-03"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#active-organization",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D03",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "D",
+      "title": "Store one recoverable credential record per scope",
+      "size": "L",
+      "depends_on": [
+        "P1-A03",
+        "P1-D01"
+      ],
+      "files": [
+        "lib/core/auth/secure_storage.dart",
+        "lib/core/config/constants.dart",
+        "lib/core/auth/credential_record.dart"
+      ],
+      "acceptance": [
+        "Reopen only complete bound records and fail closed on vault denial or corruption.",
+        "Deleting A leaves B intact; no global fallback or plaintext copy."
+      ],
+      "test": "Interrupt replacement between refresh and access writes for the same subject in A and B.",
+      "reqs": [
+        "FR-09",
+        "FR-06"
+      ],
+      "findings": [
+        "GD-04"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D04",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "D",
+      "title": "Resolve private per-scope database and media paths",
+      "size": "M",
+      "depends_on": [
+        "P1-A03",
+        "P1-D02"
+      ],
+      "files": [
+        "lib/core/platform/platform_info.dart",
+        "lib/core/database/scope_paths.dart"
+      ],
+      "acceptance": [
+        "No relative path opens; equal file IDs under different issuers, subjects or orgs have disjoint safe locations.",
+        "Include database sidecars, offline bytes, previews and temporary transfers."
+      ],
+      "test": "Fail support-directory lookup and try a traversal in a subject string.",
+      "reqs": [
+        "FR-10",
+        "FR-11"
+      ],
+      "findings": [
+        "GD-05"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C04",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "C",
+      "title": "Map file, folder and drive identity without losing revision fields",
+      "size": "M",
+      "depends_on": [
+        "P1-C02"
+      ],
+      "files": [
+        "lib/data/dtos/files/**",
+        "lib/data/dtos/folders/**",
+        "lib/data/dtos/drives/**",
+        "lib/data/mappers/file_mapper.dart",
+        "lib/data/mappers/folder_mapper.dart",
+        "lib/domain/entities/file_entity.dart",
+        "lib/domain/entities/folder_entity.dart"
+      ],
+      "acceptance": [
+        "Regenerated converters and mappers preserve exact IDs, validators, UTC and flags.",
+        "An invalid required timestamp fails decoding instead of substituting now."
+      ],
+      "test": "Round-trip C09 fixtures including ETag, content_hash and drive_id.",
+      "reqs": [
+        "FR-13",
+        "FR-16"
+      ],
+      "findings": [
+        "GD-11"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C05",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "C",
+      "title": "Decode share limits and isolate visitor wire data",
+      "size": "M",
+      "depends_on": [
+        "P1-C02"
+      ],
+      "files": [
+        "lib/data/dtos/shares/**",
+        "lib/data/mappers/share_mapper.dart",
+        "lib/domain/entities/share_entity.dart",
+        "lib/data/datasources/remote/share_remote_datasource.dart",
+        "lib/data/datasources/remote/public_share_remote_datasource.dart"
+      ],
+      "acceptance": [
+        "R02 passes, including nullable limits and has_password; no implicit write grants.",
+        "Create and revoke use typed receipts; unavailable download stays disabled."
+      ],
+      "test": "Decode R02 with no permissions and a password-protected visitor link.",
+      "reqs": [
+        "FR-17"
+      ],
+      "findings": [
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T01",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "T",
+      "title": "Unify queued operation kinds and version the JSON payload",
+      "size": "M",
+      "depends_on": [
+        "P1-D01",
+        "P1-A03"
+      ],
+      "files": [
+        "lib/core/sync/sync_models.dart",
+        "lib/core/sync/intent_codec.dart",
+        "lib/core/database/tables/sync_queue_table.dart"
+      ],
+      "acceptance": [
+        "Journal owner, operation ID, payload version, base revision and checkpoint survive JSON replay.",
+        "Quarantine malformed and unknown versions; keep credentials outside the envelope."
+      ],
+      "test": "Round-trip a Unicode rename and a transfer with a changed fingerprint.",
+      "reqs": [
+        "FR-19",
+        "FR-20"
+      ],
+      "findings": [
+        "GD-08",
+        "GD-09"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#intent-journal",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q04",
+      "phase": "P1",
+      "wave": "P1-W3",
+      "lane": "Q",
+      "title": "Redact HTTP and exception diagnostics",
+      "size": "M",
+      "depends_on": [
+        "P1-A02"
+      ],
+      "files": [
+        "lib/core/network/interceptors/logging_interceptor.dart",
+        "lib/core/error/**"
+      ],
+      "acceptance": [
+        "Neither logger output nor surfaced error contains a sentinel; correlation ID and safe category remain.",
+        "Verify debug and release error mapping for all specified HTTP statuses."
+      ],
+      "test": "Capture a request whose query, path and failure include distinct sentinel values.",
+      "reqs": [
+        "NFR-03"
+      ],
+      "findings": [
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/05-experience.md#feedback",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A06",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "A",
+      "title": "Fence session admission and retirement by generation",
+      "size": "L",
+      "depends_on": [
+        "P1-A04",
+        "P1-A05",
+        "P1-D03",
+        "P1-D04"
+      ],
+      "files": [
+        "lib/core/auth/session_coordinator.dart",
+        "lib/data/repositories/auth_repository_impl.dart",
+        "lib/domain/repositories/auth_repository.dart"
+      ],
+      "acceptance": [
+        "Retirement closes admission synchronously and awaits dependent teardown before activation.",
+        "New org selection always requires fresh authorization; rejected target leaves no active scope."
+      ],
+      "test": "Deliver the callback from A1 after switching to B and returning to A2.",
+      "reqs": [
+        "FR-07",
+        "FR-05",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-03",
+        "GD-04",
+        "GD-06"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D05",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "D",
+      "title": "Open bound Drift databases and migrate through a recovery manifest",
+      "size": "L",
+      "depends_on": [
+        "P1-D02",
+        "P1-D04",
+        "P1-T01"
+      ],
+      "files": [
+        "lib/core/database/app_database.dart",
+        "lib/core/database/app_database.g.dart",
+        "lib/core/database/upgrade_manifest.dart",
+        "lib/core/database/tables/files_table.dart",
+        "lib/core/database/tables/folders_table.dart"
+      ],
+      "acceptance": [
+        "Interrupted v1/v2 migration resumes without duplicate rows; a count mismatch leaves the original locked.",
+        "Opening a namespace verifies scope and drive keys. Regenerate Drift code and test close/reopen."
+      ],
+      "test": "Restart between copying legacy rows and publishing a verified manifest.",
+      "reqs": [
+        "FR-10",
+        "FR-11"
+      ],
+      "findings": [
+        "GD-05"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C06",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "C",
+      "title": "Read authorized roots and cursor-paged folder items",
+      "size": "M",
+      "depends_on": [
+        "P1-C04"
+      ],
+      "files": [
+        "lib/data/datasources/remote/drive_remote_datasource.dart",
+        "lib/data/datasources/remote/folder_remote_datasource.dart",
+        "lib/data/dtos/resources/**",
+        "lib/domain/repositories/folder_repository.dart"
+      ],
+      "acceptance": [
+        "Choose an allowed Drive root, honor default_for_user and process two pages in order.",
+        "Reject repeated cursors, malformed resource types and foreign roots."
+      ],
+      "test": "Try a mixed resource page followed by an absent next_cursor.",
+      "reqs": [
+        "FR-14",
+        "FR-13"
+      ],
+      "findings": [
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C07",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "C",
+      "title": "Decode search, favorites and recent envelopes",
+      "size": "M",
+      "depends_on": [
+        "P1-C04"
+      ],
+      "files": [
+        "lib/data/datasources/remote/search_remote_datasource.dart",
+        "lib/data/datasources/remote/favorites_remote_datasource.dart",
+        "lib/data/datasources/remote/recent_remote_datasource.dart",
+        "lib/data/dtos/search/**",
+        "lib/data/mappers/search_mapper.dart"
+      ],
+      "acceptance": [
+        "Decode SearchResourcesDto, suggestions and the two /resources feeds without list casts.",
+        "Unknown shapes surface a contract error and stale search responses are discarded."
+      ],
+      "test": "Exercise two pages and an empty suggestion response.",
+      "reqs": [
+        "FR-14"
+      ],
+      "findings": [
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C08",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "C",
+      "title": "Adapt photo and trash resource feeds",
+      "size": "M",
+      "depends_on": [
+        "P1-C04"
+      ],
+      "files": [
+        "lib/data/datasources/remote/photos_remote_datasource.dart",
+        "lib/data/datasources/remote/trash_remote_datasource.dart",
+        "lib/data/dtos/trash/**",
+        "lib/data/mappers/trash_mapper.dart",
+        "lib/domain/entities/trash_item_entity.dart"
+      ],
+      "acceptance": [
+        "Keep drive and expiry metadata and process validated next cursors.",
+        "Reject a stale trash restore and unsupported resource types."
+      ],
+      "test": "Decode trash from two drives with identical item names and a photo with nullable capture date.",
+      "reqs": [
+        "FR-14"
+      ],
+      "findings": [
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T02",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "T",
+      "title": "Validate Drive upload sessions and acknowledgments",
+      "size": "M",
+      "depends_on": [
+        "P1-C04",
+        "P1-T01"
+      ],
+      "files": [
+        "lib/data/datasources/remote/chunked_upload_datasource.dart",
+        "lib/data/dtos/uploads/**",
+        "scripts/prd/runtime_probe.dart"
+      ],
+      "acceptance": [
+        "R01 passes with a one-day lifetime, server chunk size and exact receipt fields.",
+        "Reject inconsistent header combinations and preserve upload ID for reconciliation."
+      ],
+      "test": "Feed R01 a TTL of 86400 and a HEAD response with missing offsets.",
+      "reqs": [
+        "FR-21"
+      ],
+      "findings": [
+        "GD-13"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#upload",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T03",
+      "phase": "P1",
+      "wave": "P1-W4",
+      "lane": "T",
+      "title": "Separate member, discovery and visitor transports",
+      "size": "M",
+      "depends_on": [
+        "P1-A05",
+        "P1-D03",
+        "P1-Q04"
+      ],
+      "files": [
+        "lib/core/network/api_client.dart",
+        "lib/core/network/interceptors/auth_interceptor.dart",
+        "lib/core/network/interceptors/retry_interceptor.dart"
+      ],
+      "acceptance": [
+        "At most one refresh per generation; settle each waiter once without credential reuse.",
+        "Reject cross-origin redirects, member bearer on public calls and replay of spent streams. Honor Retry-After."
+      ],
+      "test": "Issue ten 401 responses concurrently, then retire the original scope mid-refresh.",
+      "reqs": [
+        "FR-06",
+        "FR-17",
+        "NFR-03"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-10",
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#renewal",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A07",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "A",
+      "title": "Bind Riverpod resources and app startup to verified sessions",
+      "size": "L",
+      "depends_on": [
+        "P1-A06",
+        "P1-D05",
+        "P1-T03"
+      ],
+      "files": [
+        "lib/main.dart",
+        "lib/providers.dart",
+        "lib/app.dart",
+        "lib/core/network/connectivity_service.dart"
+      ],
+      "acceptance": [
+        "No Drift handle or worker opens before verification and absolute path resolution.",
+        "Cancel listeners, Dio and image state on retirement; close the old provider tree before opening B."
+      ],
+      "test": "Hold support-path resolution while a saved server and expired token exist.",
+      "reqs": [
+        "FR-07",
+        "FR-09",
+        "FR-10"
+      ],
+      "findings": [
+        "GD-03",
+        "GD-04",
+        "GD-05",
+        "GD-06"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D06",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "D",
+      "title": "Commit page snapshots and scoped change checkpoints together",
+      "size": "M",
+      "depends_on": [
+        "P1-D05",
+        "P1-C06"
+      ],
+      "files": [
+        "lib/core/database/checkpoints.dart",
+        "lib/core/database/app_database.dart",
+        "lib/core/database/app_database.g.dart",
+        "lib/data/datasources/remote/change_feed_datasource.dart"
+      ],
+      "acceptance": [
+        "Rows and cursor roll back together; new generation swaps only after complete reconciliation.",
+        "No tombstone is inferred from timeout, malformed response or unsupported feed."
+      ],
+      "test": "Interrupt a page commit and expire a cursor during staged reconstruction.",
+      "reqs": [
+        "FR-15",
+        "FR-12"
+      ],
+      "findings": [
+        "GD-05",
+        "GD-07"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#cache-rules",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T04",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "T",
+      "title": "Schedule due work and recover abandoned leases",
+      "size": "L",
+      "depends_on": [
+        "P1-D05",
+        "P1-T01",
+        "P1-A06"
+      ],
+      "files": [
+        "lib/core/sync/sync_engine.dart",
+        "lib/core/sync/queue_store.dart",
+        "scripts/prd/runtime_probe.dart"
+      ],
+      "acceptance": [
+        "All three checks pass; retries become due and terminal rows create exactly one conflict.",
+        "Total pending count exceeds the fetch limit when seeded with 11 intents; stale generations cannot claim work."
+      ],
+      "test": "Run R04–06 after a process interruption and simulate five consecutive failures.",
+      "reqs": [
+        "FR-19",
+        "FR-20"
+      ],
+      "findings": [
+        "GD-08",
+        "GD-09"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#intent-journal",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T05",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "T",
+      "title": "Resume authorized chunks after interruption",
+      "size": "L",
+      "depends_on": [
+        "P1-T02",
+        "P1-T03",
+        "P1-A06"
+      ],
+      "files": [
+        "lib/core/services/chunked_upload_service.dart",
+        "lib/core/services/upload_checkpoint.dart"
+      ],
+      "acceptance": [
+        "Recheck source fingerprint and HEAD before resuming only confirmed progress.",
+        "Uncertain finalization cannot duplicate a file; switching pauses without cancelling via B."
+      ],
+      "test": "Drop connection after chunk 7 and lose the completion response on a 65 MiB upload.",
+      "reqs": [
+        "FR-21",
+        "FR-20"
+      ],
+      "findings": [
+        "GD-09",
+        "GD-13"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#upload",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T06",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "T",
+      "title": "Stage and validate partial downloads",
+      "size": "L",
+      "depends_on": [
+        "P1-A06",
+        "P1-T03",
+        "P1-D04"
+      ],
+      "files": [
+        "lib/core/services/download_service.dart",
+        "lib/core/services/download_checkpoint.dart"
+      ],
+      "acceptance": [
+        "Validate length, range and digest before promotion; never overwrite an existing export silently.",
+        "Cancel or retire removes visibility of partial data without touching unrelated files."
+      ],
+      "test": "Resume with an incorrect ETag, changed range or unexpected HTTP 200.",
+      "reqs": [
+        "FR-22"
+      ],
+      "findings": [
+        "GD-09"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#download-and-conflicts",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C09",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "C",
+      "title": "Enforce conditional CRUD and resolved upload targets",
+      "size": "M",
+      "depends_on": [
+        "P1-C04",
+        "P1-C06",
+        "P1-T03"
+      ],
+      "files": [
+        "lib/data/datasources/remote/file_remote_datasource.dart",
+        "lib/data/datasources/remote/folder_remote_datasource.dart",
+        "lib/domain/repositories/file_repository.dart"
+      ],
+      "acceptance": [
+        "Multipart uploads use the authorized root and validate the 201 receipt.",
+        "Move, rename, delete, thumbnail and replace obey grants and verified preconditions; 409/412 preserve bytes."
+      ],
+      "test": "Attempt root upload without folder_id, stale replace and cross-scope move.",
+      "reqs": [
+        "FR-16",
+        "FR-21"
+      ],
+      "findings": [
+        "GD-07",
+        "GD-11",
+        "GD-13"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U01",
+      "phase": "P1",
+      "wave": "P1-W5",
+      "lane": "U",
+      "title": "Constrain integrated onboarding to Genius ID",
+      "size": "M",
+      "depends_on": [
+        "P1-A02",
+        "P1-A04",
+        "P1-A06",
+        "P1-C02"
+      ],
+      "files": [
+        "lib/presentation/features/auth/connect_page.dart",
+        "lib/presentation/features/auth/login_page.dart",
+        "lib/presentation/features/auth/setup_page.dart",
+        "lib/presentation/features/auth/device_login_page.dart"
+      ],
+      "acceptance": [
+        "Failed preflight leaves the origin unsaved; valid setup opens the system browser.",
+        "Integrated enrollment never exposes setup, password or alternate device sign-in."
+      ],
+      "test": "Return a failed config request and a cancelled browser login.",
+      "reqs": [
+        "FR-02",
+        "FR-03"
+      ],
+      "findings": [
+        "GD-01",
+        "GD-02",
+        "GD-03"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#configuration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-A08",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "A",
+      "title": "Guard GoRouter redirects and retire deep links",
+      "size": "M",
+      "depends_on": [
+        "P1-A07",
+        "P1-U01"
+      ],
+      "files": [
+        "lib/app_router.dart",
+        "lib/core/auth/route_policy.dart",
+        "scripts/prd/runtime_probe.dart"
+      ],
+      "acceptance": [
+        "Guard all registered routes with live state and exact capability checks; R07 still covers every path.",
+        "A retired deep link and Back cannot restore protected content."
+      ],
+      "test": "Navigate to admin, a visitor link and a previously open folder after logout.",
+      "reqs": [
+        "FR-08",
+        "FR-07"
+      ],
+      "findings": [
+        "GD-03",
+        "GD-10",
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-D07",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "D",
+      "title": "Bind file and folder cache behavior to authorization",
+      "size": "L",
+      "depends_on": [
+        "P1-A07",
+        "P1-D06",
+        "P1-C09",
+        "P1-T04"
+      ],
+      "files": [
+        "lib/data/repositories/file_repository_impl.dart",
+        "lib/data/repositories/folder_repository_impl.dart"
+      ],
+      "acceptance": [
+        "Only approved unexpired offline snapshots may be read; revoked data is purged or locked.",
+        "Offline deletion journals a pending projection atomically or remains disabled; both file and folder pages reconcile."
+      ],
+      "test": "Return 403 and malformed JSON after priming a local folder; delete while offline.",
+      "reqs": [
+        "FR-12",
+        "FR-15",
+        "FR-19"
+      ],
+      "findings": [
+        "GD-07"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#cache-rules",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-T07",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "T",
+      "title": "Dispatch scoped transfers and expose conflict resolution",
+      "size": "M",
+      "depends_on": [
+        "P1-A07",
+        "P1-T04",
+        "P1-T05",
+        "P1-T06"
+      ],
+      "files": [
+        "lib/core/sync/sync_engine.dart",
+        "lib/core/sync/transfer_dispatch.dart",
+        "lib/core/sync/conflict_resolution.dart"
+      ],
+      "acceptance": [
+        "Replay requires explicit owner confirmation, renewed authorization and a matching source.",
+        "Support pause, retry, keep both and abort without dispatching a foreign operation."
+      ],
+      "test": "Reenter A with frozen intents, deny one grant and approve the other.",
+      "reqs": [
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "FR-24"
+      ],
+      "findings": [
+        "GD-08",
+        "GD-09"
+      ],
+      "spec": "specs/gen-drive-desktop/04-transfers.md#intent-journal",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-C10",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "C",
+      "title": "Gate optional Drive and editor operations",
+      "size": "M",
+      "depends_on": [
+        "P1-A07",
+        "P1-C05",
+        "P1-C09"
+      ],
+      "files": [
+        "lib/core/network/capabilities.dart",
+        "lib/data/datasources/remote/editor_remote_datasource.dart",
+        "lib/data/datasources/remote/admin_remote_datasource.dart",
+        "lib/data/datasources/remote/dedup_remote_datasource.dart",
+        "lib/data/datasources/remote/batch_remote_datasource.dart"
+      ],
+      "acceptance": [
+        "Confirm editor origin and grant before short-lived handoff; no identity token enters URLs.",
+        "Hide version, administrative, batch and storage features unless the agreed server supports them."
+      ],
+      "test": "Try stale feature revisions, a foreign WOPI origin and a system collection.",
+      "reqs": [
+        "FR-18",
+        "FR-17",
+        "NFR-02"
+      ],
+      "findings": [
+        "GD-10",
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#negotiation-and-errors",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U02",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "U",
+      "title": "Expose one organization selector in both adaptive shells",
+      "size": "M",
+      "depends_on": [
+        "P1-A07"
+      ],
+      "files": [
+        "lib/presentation/widgets/organization_switcher.dart",
+        "lib/presentation/shell/desktop/desktop_toolbar.dart",
+        "lib/presentation/shell/mobile/mobile_drawer.dart",
+        "lib/presentation/shell/desktop/desktop_sidebar.dart"
+      ],
+      "acceptance": [
+        "Show active name, domain and paused-work warning; cancel before confirmation preserves A.",
+        "A denied B selection remains locked; admin navigation follows actual capabilities."
+      ],
+      "test": "Select between equal display names with different verified domains using keyboard and touch.",
+      "reqs": [
+        "FR-23",
+        "FR-05",
+        "NFR-04"
+      ],
+      "findings": [
+        "GD-02",
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/05-experience.md#switcher",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U03",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "U",
+      "title": "Fence search, recent and favorite results by scope",
+      "size": "M",
+      "depends_on": [
+        "P1-A07",
+        "P1-C07"
+      ],
+      "files": [
+        "lib/presentation/features/search/search_page.dart",
+        "lib/presentation/features/recent/recent_page.dart",
+        "lib/presentation/features/favorites/favorites_page.dart",
+        "lib/data/repositories/search_repository_impl.dart",
+        "lib/data/repositories/recent_repository_impl.dart",
+        "lib/data/repositories/favorites_repository_impl.dart"
+      ],
+      "acceptance": [
+        "Old hits and suggestions never reappear; each valid page renders once.",
+        "Clear recent and favorite operations cannot target another organization."
+      ],
+      "test": "Complete the first search last after switching account and clearing filters.",
+      "reqs": [
+        "FR-14",
+        "FR-07"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#wire-projections",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U04",
+      "phase": "P1",
+      "wave": "P1-W6",
+      "lane": "U",
+      "title": "Partition photo previews and trash actions",
+      "size": "M",
+      "depends_on": [
+        "P1-A07",
+        "P1-C08"
+      ],
+      "files": [
+        "lib/presentation/features/photos/photos_page.dart",
+        "lib/presentation/features/trash/trash_page.dart",
+        "lib/data/repositories/photos_repository_impl.dart",
+        "lib/data/repositories/trash_repository_impl.dart"
+      ],
+      "acceptance": [
+        "B renders only B bytes and cannot reuse the old memory cache.",
+        "Expired, unauthorized or stale restore is rejected without presenting success."
+      ],
+      "test": "Deliver A thumbnail bytes and pending restore after opening the same item ID in B.",
+      "reqs": [
+        "FR-10",
+        "FR-14",
+        "FR-07"
+      ],
+      "findings": [
+        "GD-05",
+        "GD-10",
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#storage",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U05",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "U",
+      "title": "Connect file browser actions and upload entry points",
+      "size": "L",
+      "depends_on": [
+        "P1-D07",
+        "P1-T07",
+        "P1-A08"
+      ],
+      "files": [
+        "lib/presentation/features/file_browser/file_browser_page.dart",
+        "lib/presentation/shell/mobile/mobile_upload_sheet.dart",
+        "lib/presentation/shell/desktop/drag_drop_overlay.dart"
+      ],
+      "acceptance": [
+        "Route small and large files through verified destinations and the correct transfer path.",
+        "A stale folder result or queue receipt cannot appear as successful completion."
+      ],
+      "test": "Queue from mobile picker and desktop drop then retire during folder reload.",
+      "reqs": [
+        "FR-16",
+        "FR-19",
+        "FR-21",
+        "FR-22",
+        "FR-24"
+      ],
+      "findings": [
+        "GD-07",
+        "GD-09",
+        "GD-13"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U06",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "U",
+      "title": "Surface scoped queue status and recovery controls",
+      "size": "M",
+      "depends_on": [
+        "P1-T07",
+        "P1-U02"
+      ],
+      "files": [
+        "lib/presentation/widgets/sync_status_indicator.dart",
+        "lib/presentation/widgets/transfer_panel.dart",
+        "lib/presentation/shell/desktop/desktop_status_bar.dart",
+        "lib/presentation/shell/mobile/mobile_shell.dart"
+      ],
+      "acceptance": [
+        "Show accurate live counts, delay, offline age and distinct paused, denied and committed states.",
+        "Notifications are redacted and suppressed for retired sessions."
+      ],
+      "test": "Inject a conflict, a 507 and a timed 429 with more than ten pending intents.",
+      "reqs": [
+        "FR-24",
+        "NFR-03"
+      ],
+      "findings": [
+        "GD-08",
+        "GD-09",
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/05-experience.md#feedback",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U07",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "U",
+      "title": "Isolate member sharing and visitor actions",
+      "size": "M",
+      "depends_on": [
+        "P1-A08",
+        "P1-C10",
+        "P1-C05"
+      ],
+      "files": [
+        "lib/presentation/features/shares/shares_page.dart",
+        "lib/presentation/features/public_share/public_share_page.dart",
+        "lib/data/repositories/share_repository_impl.dart"
+      ],
+      "acceptance": [
+        "Only confirmed visitor actions remain; no membership context leaks to the visitor.",
+        "Creating and revoking a member share reflects server counts and current rights."
+      ],
+      "test": "Open a protected link signed out, then revoke it during download.",
+      "reqs": [
+        "FR-17",
+        "FR-08"
+      ],
+      "findings": [
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#files-and-collaboration",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U08",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "U",
+      "title": "Restrict secondary pages to negotiated grants",
+      "size": "M",
+      "depends_on": [
+        "P1-A08",
+        "P1-C10"
+      ],
+      "files": [
+        "lib/presentation/features/admin/admin_page.dart",
+        "lib/presentation/features/settings/settings_page.dart",
+        "lib/presentation/features/playlists/playlists_page.dart",
+        "lib/data/datasources/remote/app_password_remote_datasource.dart",
+        "lib/data/datasources/remote/device_auth_remote_datasource.dart",
+        "lib/data/datasources/remote/playlist_remote_datasource.dart"
+      ],
+      "acceptance": [
+        "No unauthorized requests or credential-creation controls appear.",
+        "Approved scoped settings and playlists still work and clear on retirement."
+      ],
+      "test": "Enter each route under a native admin label without active project grants.",
+      "reqs": [
+        "FR-08",
+        "FR-18"
+      ],
+      "findings": [
+        "GD-03",
+        "GD-10",
+        "GD-12"
+      ],
+      "spec": "specs/gen-drive-desktop/02-session.md#lifecycle",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q05",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "Q",
+      "title": "Resolve documented route mismatches and refresh consumer evidence",
+      "size": "M",
+      "depends_on": [
+        "P1-C01",
+        "P1-C10",
+        "P1-C09",
+        "P1-C07",
+        "P1-C08"
+      ],
+      "files": [
+        "lib/core/network/api_endpoints.dart",
+        "scripts/prd/client-probe.mjs",
+        "scripts/prd/pin-drive.mjs",
+        "test/fixtures/drive/routes.json",
+        "test/smoke_compilation_test.dart",
+        "docs/prd/verification/drive-contract.json"
+      ],
+      "acceptance": [
+        "Reject both drifts and require server approval of the reviewed pin.",
+        "C02 has zero unexplained mismatches; preserve historical audit evidence and verify every replacement."
+      ],
+      "test": "Deliberately change one HTTP method and one response schema in a synthetic contract.",
+      "reqs": [
+        "NFR-05",
+        "FR-18",
+        "FR-14"
+      ],
+      "findings": [
+        "GD-01",
+        "GD-02",
+        "GD-12",
+        "GD-14"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q06",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "Q",
+      "title": "Register desktop callback delivery",
+      "size": "M",
+      "depends_on": [
+        "P1-A04",
+        "P1-Q03",
+        "P1-A07"
+      ],
+      "files": [
+        "linux/runner/**",
+        "macos/Runner/**",
+        "windows/runner/**",
+        "lib/core/auth/desktop_callback.dart"
+      ],
+      "acceptance": [
+        "Linux, macOS and Windows accept the registered return once and close pending listeners.",
+        "A cancelled, mismatched or stale callback never unlocks the client."
+      ],
+      "test": "Present an unexpected loopback path or callback to an unrelated process instance.",
+      "reqs": [
+        "FR-03",
+        "NFR-06"
+      ],
+      "findings": [
+        "GD-02",
+        "GD-16"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#browser-authorization",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q07",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "Q",
+      "title": "Register verified mobile callbacks",
+      "size": "M",
+      "depends_on": [
+        "P1-A04",
+        "P1-Q03",
+        "P1-A07"
+      ],
+      "files": [
+        "android/app/src/main/**",
+        "ios/Runner/**",
+        "lib/core/auth/mobile_callback.dart"
+      ],
+      "acceptance": [
+        "Android and iOS accept only registered callbacks with matching pending proof.",
+        "Cold start never recovers credentials from a URL or navigates on an unsolicited link."
+      ],
+      "test": "Open an unapproved host and terminate the app before redelivery.",
+      "reqs": [
+        "FR-03",
+        "NFR-06"
+      ],
+      "findings": [
+        "GD-02",
+        "GD-03"
+      ],
+      "spec": "specs/gen-drive-desktop/01-identity.md#browser-authorization",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q14",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "Q",
+      "title": "Clear inherited diagnostics in core and data",
+      "size": "M",
+      "depends_on": [
+        "P1-D07",
+        "P1-T07",
+        "P1-C10"
+      ],
+      "files": [
+        "lib/core/auth/secure_storage.dart",
+        "lib/core/config/app_config.dart",
+        "lib/core/error/exceptions.dart",
+        "lib/core/network/interceptors/auth_interceptor.dart",
+        "lib/core/services/chunked_upload_service.dart",
+        "lib/data/datasources/remote/admin_remote_datasource.dart",
+        "lib/data/datasources/remote/file_remote_datasource.dart"
+      ],
+      "acceptance": [
+        "No remaining warnings or infos in the owned core and data files, no ignore directives or relaxed lint rules.",
+        "Preserve credential migration behavior and DTO fixtures; split any additional files into reviewed follow-ups."
+      ],
+      "test": "Capture analyzer diagnostics for core and data, then remove causes individually.",
+      "reqs": [
+        "NFR-05"
+      ],
+      "findings": [
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-U09",
+      "phase": "P1",
+      "wave": "P1-W7",
+      "lane": "U",
+      "title": "Localize the switch and recovery vocabulary",
+      "size": "M",
+      "depends_on": [
+        "P1-U02",
+        "P1-T07"
+      ],
+      "files": [
+        "assets/l10n/**",
+        "lib/app.dart",
+        "lib/presentation/widgets/organization_switcher.dart",
+        "l10n.yaml"
+      ],
+      "acceptance": [
+        "Expose localized switch and recovery labels with explicit direction and focus semantics.",
+        "Existing app IDs, branding and locale resources remain available."
+      ],
+      "test": "Pump a long RTL organization label at 200% text scale.",
+      "reqs": [
+        "NFR-04",
+        "FR-23",
+        "FR-24"
+      ],
+      "findings": [
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/05-experience.md#accessibility",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q16",
+      "phase": "P1",
+      "wave": "P1-W8",
+      "lane": "Q",
+      "title": "Remove remaining remote adapter diagnostics",
+      "size": "M",
+      "depends_on": [
+        "P1-T02",
+        "P1-U08",
+        "P1-C08",
+        "P1-D07"
+      ],
+      "files": [
+        "lib/data/datasources/remote/chunked_upload_datasource.dart",
+        "lib/data/datasources/remote/playlist_remote_datasource.dart",
+        "lib/data/datasources/remote/batch_remote_datasource.dart",
+        "lib/data/datasources/remote/device_auth_remote_datasource.dart",
+        "lib/data/datasources/remote/i18n_remote_datasource.dart",
+        "lib/data/datasources/remote/photos_remote_datasource.dart",
+        "lib/data/repositories/file_repository_impl.dart"
+      ],
+      "acceptance": [
+        "No diagnostics remain in these adapters; no ignore directives, invalid null conversions or changed payloads."
+      ],
+      "test": "Capture diagnostic locations and replay the matching DTO and transfer tests before cleanup.",
+      "reqs": [
+        "NFR-05"
+      ],
+      "findings": [
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q17",
+      "phase": "P1",
+      "wave": "P1-W8",
+      "lane": "Q",
+      "title": "Remove routing and workspace view diagnostics",
+      "size": "M",
+      "depends_on": [
+        "P1-U05",
+        "P1-U08",
+        "P1-A08"
+      ],
+      "files": [
+        "lib/app_router.dart",
+        "lib/presentation/features/file_browser/file_browser_page.dart",
+        "lib/presentation/features/photos/photos_page.dart",
+        "lib/presentation/features/playlists/playlists_page.dart",
+        "lib/presentation/features/trash/trash_page.dart",
+        "lib/presentation/widgets/file_icon.dart"
+      ],
+      "acceptance": [
+        "Analyzer reports no diagnostics on owned files; navigation, file icons and mounted-state tests pass."
+      ],
+      "test": "Render the affected views through navigation and inspect disposal after pending loads.",
+      "reqs": [
+        "NFR-05"
+      ],
+      "findings": [
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q18",
+      "phase": "P1",
+      "wave": "P1-W8",
+      "lane": "Q",
+      "title": "Remove account and search view diagnostics",
+      "size": "S",
+      "depends_on": [
+        "P1-U03",
+        "P1-U07",
+        "P1-U08",
+        "P1-U02"
+      ],
+      "files": [
+        "lib/presentation/features/search/search_page.dart",
+        "lib/presentation/features/settings/settings_page.dart",
+        "lib/presentation/features/shares/shares_page.dart",
+        "lib/presentation/shell/desktop/desktop_sidebar.dart"
+      ],
+      "acceptance": [
+        "No diagnostics remain on these four views; no lint suppression or changed grant behavior."
+      ],
+      "test": "Check the affected views under denied permissions and delayed requests.",
+      "reqs": [
+        "NFR-05"
+      ],
+      "findings": [
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q19",
+      "phase": "P1",
+      "wave": "P1-W8",
+      "lane": "Q",
+      "title": "Prove the live two-organization contract and shared race harness",
+      "size": "L",
+      "depends_on": [
+        "P1-Q05",
+        "P1-Q06",
+        "P1-Q07",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08"
+      ],
+      "files": [
+        "integration_test/shared/**",
+        "docs/prd/verification/drive-live.md"
+      ],
+      "acceptance": [
+        "Record real test-environment confirmation of both token types, capability and cursor revisions, file and share DTOs and server denials without credentials.",
+        "Shared GP harness verifies 100 deterministic switches, exact resumed bytes and zero stale writes; absent test endpoints block acceptance."
+      ],
+      "test": "Hold back an A1 page, refresh, thumbnail and upload receipt until A2; replay with a revoked B membership.",
+      "reqs": [
+        "NFR-01",
+        "FR-04",
+        "FR-05",
+        "FR-07",
+        "FR-15",
+        "FR-21",
+        "FR-22"
+      ],
+      "findings": [
+        "GD-02",
+        "GD-06",
+        "GD-09",
+        "GD-11",
+        "GD-12",
+        "GD-13"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q08",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Run the Linux native acceptance matrix",
+      "size": "M",
+      "depends_on": [
+        "P1-Q06",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-Q19"
+      ],
+      "files": [
+        "integration_test/linux/**",
+        "docs/prd/verification/linux.md"
+      ],
+      "acceptance": [
+        "Record Linux release build, upgrade, 100 cycles and GP-1–8 evidence including keyring denial."
+      ],
+      "test": "Revoke Secret Service access during A → B and suspend a transfer.",
+      "reqs": [
+        "NFR-06",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q09",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Run the macOS native acceptance matrix",
+      "size": "M",
+      "depends_on": [
+        "P1-Q06",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-Q19"
+      ],
+      "files": [
+        "integration_test/macos/**",
+        "docs/prd/verification/macos.md"
+      ],
+      "acceptance": [
+        "Record macOS release, sandbox, upgrade, callback, 100 cycles and GP-1–8 evidence."
+      ],
+      "test": "Lock Keychain and quit after staging the final upload chunk.",
+      "reqs": [
+        "NFR-06",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q10",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Run the Windows native acceptance matrix",
+      "size": "M",
+      "depends_on": [
+        "P1-Q06",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-Q19"
+      ],
+      "files": [
+        "integration_test/windows/**",
+        "docs/prd/verification/windows.md"
+      ],
+      "acceptance": [
+        "Record clean release, notification, vault, upgrade, 100 cycles and GP-1–8 evidence without STL1011."
+      ],
+      "test": "Rebuild with supported MSVC and trigger a filename collision on resume.",
+      "reqs": [
+        "NFR-06",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-16"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q11",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Run the iOS native acceptance matrix",
+      "size": "M",
+      "depends_on": [
+        "P1-Q07",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-Q19"
+      ],
+      "files": [
+        "integration_test/ios/**",
+        "docs/prd/verification/ios.md"
+      ],
+      "acceptance": [
+        "Record signed iOS install, upgrade, Keychain, 100 cycles and GP-1–8 evidence."
+      ],
+      "test": "Lock the device during callback and terminate before replay.",
+      "reqs": [
+        "NFR-06",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q12",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Run the Android native acceptance matrix",
+      "size": "M",
+      "depends_on": [
+        "P1-Q07",
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-Q19"
+      ],
+      "files": [
+        "integration_test/android/**",
+        "docs/prd/verification/android.md"
+      ],
+      "acceptance": [
+        "Record app bundle, upgrade, keystore, verified links, 100 cycles and GP-1–8 evidence."
+      ],
+      "test": "Revoke a picker grant and kill the process after a token rotation.",
+      "reqs": [
+        "NFR-06",
+        "NFR-01"
+      ],
+      "findings": [
+        "GD-06",
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#test-matrix",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q13",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Audit provenance, egress and recovery on candidate builds",
+      "size": "M",
+      "depends_on": [
+        "P1-Q05",
+        "P1-U05",
+        "P1-U07",
+        "P1-Q19"
+      ],
+      "files": [
+        "docs/prd/verification/boundaries.md",
+        "scripts/prd/bundle-audit.mjs"
+      ],
+      "acceptance": [
+        "Scan rejects all sentinels and reviews MIT provenance, private URLs and storage egress.",
+        "Restore a pre-upgrade backup in locked mode and reconcile pending work without reopening the legacy store."
+      ],
+      "test": "Seed synthetic forbidden origin, token and restricted dependency markers.",
+      "reqs": [
+        "NFR-02",
+        "NFR-03",
+        "FR-11"
+      ],
+      "findings": [
+        "GD-05",
+        "GD-10"
+      ],
+      "spec": "specs/gen-drive-desktop/03-drive.md#authority",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Q15",
+      "phase": "P1",
+      "wave": "P1-W9",
+      "lane": "Q",
+      "title": "Verify accessible adaptive state transitions",
+      "size": "M",
+      "depends_on": [
+        "P1-U05",
+        "P1-U06",
+        "P1-U07",
+        "P1-U08",
+        "P1-U09",
+        "P1-Q19"
+      ],
+      "files": [
+        "test/accessibility/**",
+        "docs/prd/verification/accessibility.md"
+      ],
+      "acceptance": [
+        "Verify focus restoration, screen-reader announcements, 48-pixel targets and 4.5:1 normal text contrast in both layouts.",
+        "Record and resolve every clipping or focus failure before accepting pilot evidence."
+      ],
+      "test": "Try switching at 200% text scale in narrow RTL view with keyboard-only input.",
+      "reqs": [
+        "NFR-04",
+        "FR-23",
+        "FR-24"
+      ],
+      "findings": [
+        "GD-10",
+        "GD-15"
+      ],
+      "spec": "specs/gen-drive-desktop/05-experience.md#accessibility",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    },
+    {
+      "id": "P1-Z01",
+      "phase": "P1",
+      "wave": "P1-W10",
+      "lane": "Z",
+      "title": "Assemble the verified pilot decision and recovery runbook",
+      "size": "S",
+      "depends_on": [
+        "P1-Q08",
+        "P1-Q09",
+        "P1-Q10",
+        "P1-Q11",
+        "P1-Q12",
+        "P1-Q13",
+        "P1-Q14",
+        "P1-Q15"
+      ],
+      "files": [
+        "docs/prd/verification/pilot.md",
+        "docs/prd/LOCAL-HANDOFF.md",
+        "docs/prd/workflow-log/P1-pilot.md"
+      ],
+      "acceptance": [
+        "Require all five reports, strict gates, approved contract and rollback rehearsal before recommending a pilot.",
+        "Document remaining blockers for the independent phase challenger; do not publish or self-approve."
+      ],
+      "test": "Remove one OS report from a dry run and require a blocked decision.",
+      "reqs": [
+        "NFR-05",
+        "NFR-06",
+        "NFR-02"
+      ],
+      "findings": [
+        "GD-15",
+        "GD-16"
+      ],
+      "spec": "specs/gen-drive-desktop/06-quality.md#release",
+      "deps_install": false,
+      "status": "todo",
+      "commit": null,
+      "notes": "",
+      "completed_at": null
+    }
+  ]
+}

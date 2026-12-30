@@ -19,6 +19,8 @@ Gen Drive Desktop is the native Flutter application for Gen Drive, the self-host
 
 The same codebase also targets iOS and Android, but this repository focuses on the native desktop experience for macOS, Linux, and Windows.
 
+**Developer planning:** [Product requirements](docs/prd/README.md) · [Specifications](docs/specs/gen-drive-desktop/README.md) · [Audit and evidence](docs/audit/2026-12-desktop/README.md) · [Handoff](docs/prd/LOCAL-HANDOFF.md)
+
 ## Why a native client?
 
 | Capability | Desktop Client | Browser UI |

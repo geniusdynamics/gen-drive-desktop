@@ -16,6 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
 
       - uses: subosito/flutter-action@v2
         with:
@@ -24,10 +30,24 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
+
+      - name: Gate the pull request against its base
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/prd/gate.mjs task --base "$PR_BASE"
+
+      - name: Save gate diagnostics
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-gate
+          path: .prd-gate/report.md
+          include-hidden-files: true
 
       - name: Check formatting
-        run: dart format --set-exit-if-changed lib/ test/
+        run: dart format --output=none --set-exit-if-changed lib/ test/
 
       - name: Analyze
         run: flutter analyze --no-fatal-warnings --no-fatal-infos lib/

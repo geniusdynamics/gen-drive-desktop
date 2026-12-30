@@ -50,6 +50,7 @@ Session.vim
 # -----------------------------------------------
 
 # Dart tool cache & package config
+/.prd-gate/
 .dart_tool/
 .packages
 .pub-cache/
