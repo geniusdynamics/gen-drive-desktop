@@ -1,0 +1,33 @@
+{
+  "project": "Gen Drive Desktop",
+  "integrationBranch": "main",
+  "prdDir": "docs/prd",
+  "ledger": "docs/prd/tasks.json",
+  "requirementsSource": "docs/prd/README.md",
+  "findingsSource": "docs/audit/2026-12-desktop/README.md",
+  "gateCommand": "node scripts/prd/gate.mjs",
+  "installCommand": "flutter pub get --enforce-lockfile",
+  "lockfiles": ["pubspec.lock"],
+  "trailers": [],
+  "modelPolicy": "docs/prd/workflow-log/decisions/README.md#model-policy",
+  "gate": {
+    "baselineFile": "scripts/prd/gate-baseline.json",
+    "reportDir": ".prd-gate",
+    "sourcePattern": "^lib/.*\\.dart$|^(android|ios|linux|macos|windows)/.*\\.(kt|java|swift|m|mm|h|cpp|cc|plist|xml|entitlements)$",
+    "testPattern": "^(test|integration_test)/.*_test\\.dart$",
+    "checks": [
+      {"id":"G1","name":"Flutter diagnostics by severity","type":"metric","key":"analyzer","command":"node scripts/prd/flutter-check.mjs metrics","json":"metrics"},
+      {"id":"G2","name":"Client and pinned Drive contract","type":"metric","key":"contract","command":"node scripts/prd/client-probe.mjs --json","json":"metrics"},
+      {"id":"G2R","name":"DTO, Drift and GoRouter defects","type":"metric","key":"runtime","command":"node scripts/prd/flutter-check.mjs runtime","json":"metrics"},
+      {"id":"G3","name":"Full Flutter test suite","type":"command","command":"node scripts/prd/flutter-check.mjs tests","summary":"\\+\\d+: All tests passed!"},
+      {"id":"G4","name":"Source changes include tests","type":"tdd"},
+      {"id":"G5","name":"No encoding damage","type":"forbidden","patterns":["\\u00c3[\\u0080-\\u00bf]","\\u00e2\\u20ac","\\u00c2\\u00a0"]},
+      {"id":"G6","name":"No private identity settings, storage access or test bypass","type":"forbidden","files":"^(lib|assets|ios|android|macos|windows|linux|test|integration_test)/|^pubspec\\.yaml$|^\\.env\\.example$","patterns":["GENIUSID_(CLIENT_SECRET|INTERNAL_URL)","http://(zitadel|gen-drive):","AWS_(SECRET_ACCESS_KEY|ACCESS_KEY_ID)","s3://","\\.s3[.-][^/]*amazonaws\\.com","\\.r2\\.cloudflarestorage\\.com","package:(aws_s3|amazon_s3|inbuxa)","skip:\\s*true","badCertificateCallback\\s*="]},
+      {"id":"G7","name":"Dart formatting","type":"command","command":"node scripts/prd/flutter-check.mjs format"},
+      {"id":"G8","name":"Ledger and traceability","type":"command","command":"node scripts/prd/coverage.mjs","summary":"Mapped .*"},
+      {"id":"P1","name":"Zero analyzer diagnostics","scope":"phase","type":"command","command":"node scripts/prd/flutter-check.mjs analyze"},
+      {"id":"P2","name":"Zero unresolved contract markers","scope":"phase","type":"command","command":"node scripts/prd/client-probe.mjs"},
+      {"id":"P3","name":"All runtime probes pass","scope":"phase","type":"command","command":"node scripts/prd/flutter-check.mjs probe"}
+    ]
+  }
+}
